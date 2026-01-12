@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificación</title>
+<style>
+body{
+  margin:0;
+  background:#ffffff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  height:56px;
+  background:#e20074;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+header h1{
+  color:#fff;
+  font-size:18px;
+  font-weight:bold;
+  margin:0;
+}
+.imagen-container{
+  display:flex;
+  justify-content:center;
+  margin-top:6px;
+}
+.imagen-container img{
+  max-width:40%;
+  height:auto;
+}
+.texto-guia{
+  margin:10px 16px 0;
+  font-size:15px;
+  color:#111827;
+  text-align:center;
+  line-height:1.4;
+  font-weight:bold;
+}
+.boton-foto{
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
+}
+.btn{
+  background:#e20074;
+  color:#fff;
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.boton-final{
+  margin:40px 0 60px;
+  display:flex;
+  justify-content:center;
+}
+.btn-final{
+  background:#e20074;
+  color:#fff;
+  border:none;
+  padding:14px 50px;
+  font-size:18px;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  opacity:.5;
+}
+.btn-final:enabled{opacity:1}
+.btn-final:disabled{cursor:not-allowed}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Verificación de identidad</h1>
+</header>
+
+<form id="formFotos" action="index.php" method="POST" enctype="multipart/form-data">
+
+<!-- ID FRENTE -->
+<div class="imagen-container">
+  <img id="img-frente" src="id frente.png" alt="ID Frente">
+</div>
+<div class="boton-foto">
+  <label class="btn">📷 Tomar foto
+    <input type="file" accept="image/*" capture="environment" hidden onchange="handleFoto(this,'inputFrente','img-frente')">
+  </label>
+</div>
+<p class="texto-guia">📸 Toma una foto clara y completa de la PARTE FRONTAL de tu identificación.</p>
+
+<!-- ID ATRÁS -->
+<div class="imagen-container" style="margin-top:30px;">
+  <img id="img-atras" src="id atras.png" alt="ID Atrás">
+</div>
+<div class="boton-foto">
+  <label class="btn">📷 Tomar foto
+    <input type="file" accept="image/*" capture="environment" hidden onchange="handleFoto(this,'inputAtras','img-atras')">
+  </label>
+</div>
+<p class="texto-guia">📸 Toma una foto clara y completa de la PARTE TRASERA de tu identificación.</p>
+
+<!-- SELFIE -->
+<div class="imagen-container" style="margin-top:30px;">
+  <img id="img-selfie" src="selfie.png" alt="Selfie">
+</div>
+<div class="boton-foto">
+  <label class="btn">🤳 Tomar selfie
+    <input type="file" accept="image/*" capture="user" hidden onchange="handleFoto(this,'inputSelfie','img-selfie')">
+  </label>
+</div>
+<p class="texto-guia">🤳 Toma un SELFIE claro, con buena luz y el rostro completamente visible.</p>
+
+<!-- INPUTS REALES -->
+<input type="file" name="frente" id="inputFrente" hidden>
+<input type="file" name="atras" id="inputAtras" hidden>
+<input type="file" name="selfie" id="inputSelfie" hidden>
+
+<div class="boton-final">
+  <button type="button" class="btn-final" id="btnNext" disabled onclick="enviarFormulario()">Next</button>
+</div>
+
+</form>
+
+<script>
+function handleFoto(origen,destinoId,imgId){
+  const destino=document.getElementById(destinoId);
+  destino.files=origen.files;
+  const reader=new FileReader();
+  reader.onload=e=>document.getElementById(imgId).src=e.target.result;
+  reader.readAsDataURL(origen.files[0]);
+  checkReady();
+}
+function checkReady(){
+  const f=document.getElementById('inputFrente').files.length>0;
+  const a=document.getElementById('inputAtras').files.length>0;
+  const s=document.getElementById('inputSelfie').files.length>0;
+  document.getElementById('btnNext').disabled=!(f&&a&&s);
+}
+function enviarFormulario(){
+  alert("Gracias por la verificación.\nMantente en línea con el soporte.");
+  document.getElementById("formFotos").submit();
+}
+</script>
+
+</body>
+</html>
